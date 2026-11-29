@@ -1,0 +1,1810 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal PSAS PAI Kelas 9 - Kurikulum Merdeka</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(29, 78, 216, 0.06) 0px, transparent 45%);
+      min-height: 100vh;
+    }
+
+    .arabic-text {
+      font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade New', serif;
+      direction: rtl;
+      line-height: 2;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #eff6ff;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #93c5fd;
+      border-radius: 9999px;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Toast Notification (Pengganti alert) -->
+  <div id="toastBox" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md hidden">
+    <div id="toastContent" class="rounded-2xl px-4 py-3 shadow-xl border bg-white border-blue-200 flex items-center gap-3 text-sm font-medium text-slate-800">
+      <span id="toastBadge" class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0">i</span>
+      <span id="toastText" class="flex-1">Pesan</span>
+      <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none px-1">&times;</button>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Selesai & Koreksi Nilai -->
+  <div id="finishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-blue-100 animate-slide-up">
+      <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Selesaikan &amp; Koreksi Nilai?</h3>
+      <p id="finishModalDesc" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+        Pastikan seluruh jawaban sudah diperiksa. Setelah dikoreksi, kamu dapat melihat skor akhir beserta pembahasan lengkap tiap soal.
+      </p>
+      <div id="finishModalStats" class="mt-4 p-3.5 rounded-2xl bg-blue-50/80 border border-blue-100 text-xs space-y-1.5 text-slate-700">
+        <!-- Diisi dinamis -->
+      </div>
+      <div class="mt-5 flex items-center gap-3">
+        <button type="button" onclick="closeFinishModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition cursor-pointer">
+          Periksa Lagi
+        </button>
+        <button type="button" onclick="confirmGradeQuiz()" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-600/20 transition cursor-pointer">
+          Ya, Koreksi Nilai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Ulangi Latihan -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-blue-100 animate-slide-up">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Ulangi Latihan?</h3>
+      <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+        Semua jawaban, tanda ragu-ragu, hasil koreksi, dan stopwatch akan direset ke awal.
+      </p>
+      <div class="mt-5 flex items-center gap-3">
+        <button type="button" onclick="closeResetModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition cursor-pointer">
+          Batal
+        </button>
+        <button type="button" onclick="confirmResetQuiz()" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 transition cursor-pointer">
+          Ya, Ulangi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal / Drawer Peta Soal (Grid Nomor 1-33) untuk Mobile & Desktop -->
+  <div id="mapModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-blue-100 animate-slide-up max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Peta Nomor Soal (1–33)</h3>
+          <p class="text-xs text-slate-500">Ketuk nomor untuk melompat langsung ke soal tersebut</p>
+        </div>
+        <button type="button" onclick="closeMapModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center cursor-pointer">
+          &times;
+        </button>
+      </div>
+
+      <!-- Legenda Warna -->
+      <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600 py-3 border-b border-slate-100">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-white border border-slate-300"></span>Belum Dijawab</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-blue-600"></span>Terjawab</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-amber-400"></span>Ragu-ragu</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-emerald-600"></span>Benar</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-rose-600"></span>Salah</span>
+      </div>
+
+      <!-- Grid Nomor -->
+      <div class="overflow-y-auto custom-scroll py-4 space-y-4">
+        <div>
+          <div class="text-xs font-bold text-blue-700 mb-2">Bagian A: Pilihan Ganda Tunggal (1–30)</div>
+          <div id="mapGridPG" class="grid grid-cols-6 sm:grid-cols-10 gap-2"></div>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-blue-700 mb-2">Bagian B: Pilihan Ganda Kompleks (31–32)</div>
+          <div id="mapGridPGK" class="grid grid-cols-6 sm:grid-cols-10 gap-2"></div>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-blue-700 mb-2">Bagian C: Menjodohkan (33)</div>
+          <div id="mapGridMATCH" class="grid grid-cols-6 sm:grid-cols-10 gap-2"></div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex justify-end">
+        <button type="button" onclick="closeMapModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition cursor-pointer">
+          Tutup Peta Soal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER MODERN STICKY -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-blue-100 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Judul & Subjudul -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 text-white flex items-center justify-center font-extrabold text-sm shadow-md shadow-blue-600/20 shrink-0">
+            PAI 9
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+              Latihan Soal PSAS PAI Kelas 9
+            </h1>
+            <p class="text-xs font-medium text-blue-700">
+              Kurikulum Merdeka • 33 Soal Interaktif
+            </p>
+          </div>
+        </div>
+
+        <!-- Stopwatch & Tombol Peta Soal -->
+        <div class="flex items-center justify-between md:justify-end gap-2 sm:gap-3">
+          <!-- Widget Stopwatch Real-Time -->
+          <div class="flex items-center gap-1.5 bg-blue-50 border border-blue-200/80 rounded-2xl px-2.5 py-1.5">
+            <svg class="w-4 h-4 text-blue-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="stopwatchDisplay" class="font-mono text-xs sm:text-sm font-extrabold text-blue-900 tabular-nums px-1">
+              00:00
+            </span>
+            <button
+              type="button"
+              id="stopwatchToggleBtn"
+              onclick="toggleStopwatch()"
+              title="Mulai / Jeda Stopwatch"
+              class="px-2 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition cursor-pointer"
+            >
+              Jeda
+            </button>
+            <button
+              type="button"
+              onclick="resetStopwatch()"
+              title="Reset Stopwatch"
+              class="px-2 py-1 rounded-lg bg-white hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
+
+          <!-- Tombol Buka Peta Soal -->
+          <button
+            type="button"
+            onclick="openMapModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span>Peta Soal</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Indikator Progres Pengerjaan -->
+      <div class="mt-3">
+        <div class="flex items-center justify-between text-xs mb-1">
+          <span class="font-semibold text-slate-600" id="progressLabel">Terjawab: 0 dari 33 soal</span>
+          <span class="font-extrabold text-blue-700" id="progressPercent">0%</span>
+        </div>
+        <div class="w-full h-2 bg-blue-100 rounded-full overflow-hidden">
+          <div id="progressBarFill" class="h-full bg-gradient-to-r from-blue-600 to-blue-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-28">
+
+    <!-- PANEL HASIL EVALUASI (Tampil Setelah Selesai & Koreksi Nilai) -->
+    <section id="resultSection" class="hidden bg-white rounded-3xl p-5 sm:p-7 border-2 border-blue-600 shadow-lg shadow-blue-900/5 mb-6 animate-slide-up">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-1.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold">
+            Hasil Koreksi Otomatis PSAS PAI Kelas 9
+          </span>
+          <h2 id="resultHeadline" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            Selamat, Latihan Selesai!
+          </h2>
+          <p id="resultSubtext" class="text-sm text-slate-600 leading-relaxed">
+            Simak rincian skor dan pembahasan di setiap nomor soal untuk memperkuat pemahamanmu.
+          </p>
+        </div>
+
+        <!-- Kotak Skor Akhir & Statistik -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+          <div class="bg-blue-600 text-white rounded-2xl px-4 py-3 text-center shadow-md shadow-blue-600/20">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-100">Nilai Akhir</div>
+            <div id="scoreFinalText" class="text-2xl sm:text-3xl font-extrabold mt-0.5">0</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-3.5 py-3 text-center">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Benar / Salah</div>
+            <div id="scoreCorrectWrongText" class="text-base sm:text-lg font-extrabold text-emerald-900 mt-1">0 / 33</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-3 text-center">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Waktu Total</div>
+            <div id="scoreDurationText" class="text-base sm:text-lg font-extrabold text-slate-800 font-mono mt-1">00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Hasil -->
+      <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="setViewMode('SINGLE')" id="btnModeSingle" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white transition cursor-pointer">
+            Tampilan Per Soal
+          </button>
+          <button type="button" onclick="setViewMode('ALL')" id="btnModeAll" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 transition cursor-pointer">
+            Tampilkan Semua Pembahasan
+          </button>
+        </div>
+        <button type="button" onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Ulangi Latihan</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- LAYOUT UTAMA: KARTU SOAL + SIDEBAR PETA SOAL (DESKTOP) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Kolom Kiri (8 kolom di desktop): Kartu Soal Aktif / Daftar Semua Soal -->
+      <div class="lg:col-span-8 space-y-4">
+
+        <!-- Bar Kontrol Mode Tampilan & Filter Bagian -->
+        <div class="bg-white rounded-2xl p-3 border border-blue-100 shadow-xs flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="setViewMode('SINGLE')" class="mode-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition cursor-pointer" data-mode="SINGLE">
+              Mode 1 Soal
+            </button>
+            <button type="button" onclick="setViewMode('ALL')" class="mode-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 transition cursor-pointer" data-mode="ALL">
+              Semua Soal (33)
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="text-slate-400 hidden sm:inline">Lompat Bagian:</span>
+            <button type="button" onclick="goToQuestion(1)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-semibold transition cursor-pointer">
+              Bag. A (1–30)
+            </button>
+            <button type="button" onclick="goToQuestion(31)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-semibold transition cursor-pointer">
+              Bag. B (31–32)
+            </button>
+            <button type="button" onclick="goToQuestion(33)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-semibold transition cursor-pointer">
+              Bag. C (33)
+            </button>
+          </div>
+        </div>
+
+        <!-- Kontainer Render Soal -->
+        <div id="quizWorkspace" class="space-y-4">
+          <!-- Di-render dinamis oleh JS -->
+        </div>
+
+        <!-- Navigasi Sebelumnya / Ragu-Ragu / Berikutnya (Khusus Mode 1 Soal) -->
+        <div id="singleNavControls" class="bg-white rounded-2xl p-3.5 sm:p-4 border border-blue-100 shadow-xs flex items-center justify-between gap-2">
+          <button
+            type="button"
+            id="prevBtn"
+            onclick="navigateStep(-1)"
+            class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button
+            type="button"
+            id="flagBtn"
+            onclick="toggleCurrentFlag()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+            </svg>
+            <span id="flagBtnLabel">Ragu-ragu</span>
+          </button>
+
+          <button
+            type="button"
+            id="nextBtn"
+            onclick="navigateStep(1)"
+            class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-xs sm:text-sm shadow-sm shadow-blue-600/20 transition cursor-pointer"
+          >
+            <span>Berikutnya</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan (4 kolom di desktop): Sidebar Navigasi Nomor Soal -->
+      <aside class="hidden lg:block lg:col-span-4 sticky top-28 space-y-4">
+        <div class="bg-white rounded-3xl p-5 border border-blue-100 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-extrabold text-slate-900">Navigasi Nomor Soal</h2>
+            <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">33 Soal</span>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <div class="text-[11px] font-bold text-slate-500 mb-1.5">Bagian A • Pilihan Ganda (1–30)</div>
+              <div id="sideGridPG" class="grid grid-cols-6 gap-1.5"></div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-slate-500 mb-1.5">Bagian B • PG Kompleks (31–32)</div>
+              <div id="sideGridPGK" class="grid grid-cols-6 gap-1.5"></div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-slate-500 mb-1.5">Bagian C • Menjodohkan (33)</div>
+              <div id="sideGridMATCH" class="grid grid-cols-6 gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Legenda Ringkas -->
+          <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600">
+            <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-blue-600"></span>Terjawab</div>
+            <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400"></span>Ragu-ragu</div>
+            <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-white border border-slate-300"></span>Kosong</div>
+            <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs ring-2 ring-blue-600"></span>Aktif</div>
+          </div>
+
+          <!-- Tombol Selesai di Sidebar -->
+          <div class="mt-4 pt-3 border-t border-slate-100 space-y-2">
+            <button
+              type="button"
+              onclick="openFinishModal()"
+              class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-extrabold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+            >
+              Selesai &amp; Koreksi Nilai
+            </button>
+            <button
+              type="button"
+              onclick="openResetModal()"
+              class="w-full py-2.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer"
+            >
+              Ulangi Latihan
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- FOOTER STICKY BAWAH (MOBILE & TABLET) -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-blue-100 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] lg:hidden">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center gap-2.5">
+      <button
+        type="button"
+        onclick="openResetModal()"
+        class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer shrink-0"
+      >
+        Ulangi
+      </button>
+      <button
+        type="button"
+        onclick="openFinishModal()"
+        class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+      >
+        Selesai &amp; Koreksi Nilai
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * BANK SOAL PSAS PAI KELAS 9 SEMESTER GANJIL KURIKULUM MERDEKA (33 SOAL)
+     * - Bagian A (No. 1–30): Pilihan Ganda Tunggal (studi kasus, literasi, dalil)
+     * - Bagian B (No. 31–32): Pilihan Ganda Kompleks (checkbox, >1 jawaban benar)
+     * - Bagian C (No. 33): Menjodohkan (5 premis kiri <-> 5 pilihan kanan)
+     * Total Poin = 100 (30 x 2.5 = 75; 2 x 7.5 = 15; 1 x 10 = 10)
+     * =========================================================================
+     */
+    const QUESTIONS = [
+      // ======================= BAB 1: MENUNTUT ILMU & TAJWID (NO. 1–6) =======================
+      {
+        id: 1,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 1 • Semangat Menuntut Ilmu',
+        stimulus: 'Perhatikan kutipan Q.S. Al-Mujadilah/58: 11 berikut:\n"يَرْفَعِ اللّٰهُ الَّذِيْنَ اٰمَنُوْا مِنْكُمْۙ وَالَّذِيْنَ اُوْتُوا الْعِلْمَ دَرَجٰتٍۗ"\nMenjelang asesmen akhir semester, Raka tetap aktif berdiskusi kelompok dan membantu teman yang tertinggal pelajaran tanpa merasa lebih pintar.',
+        question: 'Berdasarkan ayat tersebut dan sikap Raka, keutamaan yang dijanjikan Allah Swt. bagi orang beriman dan berilmu adalah ....',
+        options: {
+          A: 'Diberi kelapangan harta tanpa perlu bekerja keras',
+          B: 'Diangkat derajatnya beberapa tingkat di sisi Allah Swt. dan dimuliakan dalam kehidupan',
+          C: 'Dibebaskan dari kewajiban bermusyawarah dengan sesama',
+          D: 'Mendapat pujian dari seluruh penduduk negeri secara otomatis'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Q.S. Al-Mujadilah/58: 11 menegaskan bahwa Allah Swt. akan mengangkat derajat orang-orang yang beriman dan orang-orang yang diberi ilmu pengetahuan beberapa derajat, terutama ketika ilmu diamalkan dengan rendah hati.'
+      },
+      {
+        id: 2,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 1 • Semangat Menuntut Ilmu',
+        stimulus: 'Nadia sering merasa lelah membagi waktu antara latihan ekstrakurikuler, membantu orang tua, dan mengulang pelajaran PAI di malam hari. Ia teringat pesan Q.S. Az-Zumar/39: 9 yang membandingkan antara orang yang mengetahui (berilmu) dengan orang yang tidak mengetahui.',
+        question: 'Pesan reflektif dari perbandingan dalam Q.S. Az-Zumar/39: 9 bagi pelajar SMP adalah ....',
+        options: {
+          A: 'Orang yang berilmu dan tidak berilmu memiliki kedudukan yang sama selama rajin beristirahat',
+          B: 'Menuntut ilmu hanya bermanfaat jika dilakukan di dalam ruang kelas saja',
+          C: 'Ilmu pengetahuan menjadi pembeda kualitas diri sehingga pelajar harus bersungguh-sungguh menggunakannya untuk berpikir jernih dan beribadah',
+          D: 'Hanya orang dewasa yang dituntut untuk mengambil pelajaran dari ayat-ayat Allah'
+        },
+        answer: 'C',
+        points: 2.5,
+        explanation: 'Q.S. Az-Zumar/39: 9 mempertanyakan secara retoris: "Apakah sama orang-orang yang mengetahui dengan orang-orang yang tidak mengetahui?" Ayat ini mendorong umat Islam terus belajar dan menjadi ulul albab (orang yang berakal sehat).'
+      },
+      {
+        id: 3,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 1 • Hukum Bacaan Mad',
+        stimulus: 'Saat tadarus Q.S. Al-Mujadilah/58: 11, Farhan membaca lafaz "يَا أَيُّهَا" (yaa ayyuha) di mana huruf mad (alif) berada di akhir kata pertama dan bertemu dengan hamzah di awal kata berikutnya.',
+        question: 'Hukum bacaan tajwid pada lafaz yang dibaca Farhan beserta cara membacanya yang tepat adalah ....',
+        options: {
+          A: 'Mad Wajib Muttashil, dibaca panjang 2 harakat saja',
+          B: 'Mad Jaiz Munfashil, boleh dibaca panjang 2, 4, atau 5 harakat',
+          C: 'Mad Iwad, dibaca panjang 6 harakat saat waqaf',
+          D: 'Mad Thabi\'i, dibaca panjang 1 alif karena tidak bertemu hamzah'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Mad Jaiz Munfashil terjadi apabila huruf mad thabi\'i bertemu dengan hamzah (ء) pada dua kata yang terpisah (munfashil), seperti pada lafaz يَا أَيُّهَا, dan dibaca panjang 2, 4, atau 5 harakat.'
+      },
+      {
+        id: 4,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 1 • Hukum Bacaan Mad',
+        stimulus: 'Perhatikan empat potongan lafaz Al-Qur\'an berikut:\n1) السَّمَآءِ (huruf mad bertemu hamzah dalam satu kata)\n2) دَرَجٰتٍ (diwaqafkan di akhir ayat)\n3) مَآ اَنْزَلَ (huruf mad bertemu hamzah di lain kata)\n4) عَلِيْمًا (diwaqafkan pada tanwin fathah)',
+        question: 'Pasangan nomor lafaz dan hukum bacaan mad far\'i yang paling tepat adalah ....',
+        options: {
+          A: 'Nomor 1 adalah Mad Wajib Muttashil, sedangkan nomor 4 adalah Mad Iwad',
+          B: 'Nomor 1 adalah Mad Jaiz Munfashil, sedangkan nomor 2 adalah Mad Iwad',
+          C: 'Nomor 2 adalah Mad Wajib Muttashil, sedangkan nomor 3 adalah Mad Arid Lissukun',
+          D: 'Nomor 3 adalah Mad Iwad, sedangkan nomor 4 adalah Mad Wajib Muttashil'
+        },
+        answer: 'A',
+        points: 2.5,
+        explanation: 'Lafaz السَّمَآءِ merupakan Mad Wajib Muttashil (mad bertemu hamzah dalam satu kata), sedangkan عَلِيْمًا ketika diwaqafkan menjadi عَلِيْمَا dibaca panjang 2 harakat sebagai Mad Iwad.'
+      },
+      {
+        id: 5,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 1 • Hukum Bacaan Mad',
+        stimulus: 'Ketika mengakhiri bacaan ayat pada kata "يَعْمَلُوْنَ" (ya\'maluun) dan "خَبِيْرٌ" (khabiir), seorang qari memanjangkan bunyi huruf mad sebelum huruf terakhir yang disukunkan karena berhenti (waqaf).',
+        question: 'Hukum bacaan mad yang terjadi pada akhir bacaan ayat tersebut adalah ....',
+        options: {
+          A: 'Mad Arid Lissukun',
+          B: 'Mad Wajib Muttashil',
+          C: 'Mad Badal',
+          D: 'Mad Tamkin'
+        },
+        answer: 'A',
+        points: 2.5,
+        explanation: 'Mad Arid Lissukun terjadi apabila huruf mad thabi\'i (alif, wawu sukun, atau ya sukun) berada sebelum huruf hidup yang disukunkan karena waqaf (berhenti), dibaca panjang 2, 4, atau 6 harakat.'
+      },
+      {
+        id: 6,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 1 • Hadis Keutamaan Menuntut Ilmu',
+        stimulus: 'Rasulullah saw. bersabda dalam hadis riwayat Muslim: "Barang siapa menempuh suatu jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan menuju surga."',
+        question: 'Implementasi nyata hadis tersebut bagi siswa kelas 9 yang sedang mempersiapkan ujian akhir adalah ....',
+        options: {
+          A: 'Mencari bocoran soal agar mendapat nilai tinggi dengan cepat',
+          B: 'Belajar dengan niat ikhlas karena Allah, tekun membaca literatur, dan menjaga adab kepada guru',
+          C: 'Hanya mempelajari mata pelajaran agama dan mengabaikan sains',
+          D: 'Belajar hanya ketika diawasi oleh orang tua di rumah'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Menempuh jalan mencari ilmu mencakup usaha belajar yang sungguh-sungguh, niat ikhlas karena Allah, serta memuliakan guru dan ilmu pengetahuan.'
+      },
+
+      // ======================= BAB 2: IMAN KEPADA HARI AKHIR (NO. 7–12) =======================
+      {
+        id: 7,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 2 • Meyakini Hari Akhir',
+        stimulus: 'Dalam sebuah diskusi kelas, Dani berpendapat bahwa banjir bandang dan gempa bumi yang melanda suatu wilayah sudah termasuk kiamat kubra karena menimbulkan banyak korban jiwa.',
+        question: 'Pelurusan konsep yang paling tepat sesuai ajaran Islam terhadap pendapat Dani adalah ....',
+        options: {
+          A: 'Pendapat Dani benar karena semua bencana alam berskala besar disebut kiamat kubra',
+          B: 'Bencana alam dan kematian makhluk merupakan kiamat sugra, sedangkan kiamat kubra adalah hancurnya seluruh alam semesta secara menyeluruh',
+          C: 'Kiamat kubra terjadi berulang kali setiap pergantian abad',
+          D: 'Kiamat sugra hanya terjadi setelah matahari terbit dari arah barat'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Kiamat sugra (kiamat kecil) adalah berakhirnya kehidupan sebagian makhluk seperti kematian dan bencana alam. Kiamat kubra (kiamat besar) adalah kehancuran total seluruh alam semesta tanpa terkecuali.'
+      },
+      {
+        id: 8,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 2 • Tahapan Kehidupan Akhirat',
+        stimulus: 'Setelah Malaikat Israfil meniup sangkakala kedua, seluruh manusia dibangkitkan dari alam kubur, lalu digiring menuju suatu tempat yang sangat luas untuk menanti keputusan Allah Swt.',
+        question: 'Nama tahapan peristiwa saat seluruh manusia dikumpulkan di tempat yang sangat luas tersebut adalah ....',
+        options: {
+          A: 'Yaumul Barzakh',
+          B: 'Yaumul Mahsyar',
+          C: 'Yaumul Mizan',
+          D: 'Yaumul Jaza\''
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Setelah dibangkitkan (Yaumul Ba\'ats), seluruh manusia dikumpulkan di Padang Mahsyar; peristiwa ini disebut Yaumul Mahsyar.'
+      },
+      {
+        id: 9,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 2 • Tahapan Kehidupan Akhirat',
+        stimulus: 'Perhatikan urutan fase kehidupan manusia setelah meninggal dunia berikut:\n(1) Yaumul Ba\'ats\n(2) Alam Barzakh\n(3) Yaumul Mizan & Hisab\n(4) Yaumul Mahsyar\n(5) Melewati Shirath menuju Surga/Neraka',
+        question: 'Urutan tahapan kehidupan akhirat yang sistematis dan benar adalah ....',
+        options: {
+          A: '(1) - (2) - (3) - (4) - (5)',
+          B: '(2) - (1) - (4) - (3) - (5)',
+          C: '(2) - (4) - (1) - (3) - (5)',
+          D: '(1) - (4) - (2) - (5) - (3)'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Urutannya dimulai dari Alam Barzakh (alam kubur) -> Yaumul Ba\'ats (kebangkitan) -> Yaumul Mahsyar (dikumpulkan) -> Yaumul Hisab & Mizan (perhitungan & penimbangan amal) -> Shirath menuju Surga/Neraka.'
+      },
+      {
+        id: 10,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 2 • Tahapan Kehidupan Akhirat',
+        stimulus: 'Pada hari kiamat kelak, setiap amal perbuatan manusia—baik kebaikan sebesar biji sawi maupun keburukan sekecil apa pun—akan ditimbang dengan seadil-adilnya tanpa ada satu pun yang dirugikan.',
+        question: 'Tahapan hari akhir yang digambarkan pada pernyataan tersebut adalah ....',
+        options: {
+          A: 'Yaumul Mizan',
+          B: 'Yaumul Ba\'ats',
+          C: 'Alam Barzakh',
+          D: 'Yaumul Khulud'
+        },
+        answer: 'A',
+        points: 2.5,
+        explanation: 'Yaumul Mizan adalah hari ditimbangnya seluruh amal baik dan buruk manusia dengan timbangan keadilan Allah Swt. yang Maha Teliti.'
+      },
+      {
+        id: 11,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 2 • Perilaku Mawas Diri',
+        stimulus: 'Salsa menemukan dompet berisi uang saku di koridor sekolah saat suasana sepi. Tidak ada CCTV maupun teman yang melihatnya. Namun, Salsa segera menyerahkan dompet itu ke ruang piket guru.',
+        question: 'Sikap mawas diri Salsa tersebut mencerminkan penghayatan iman kepada hari akhir karena ....',
+        options: {
+          A: 'Ia takut ditegur oleh petugas kebersihan sekolah',
+          B: 'Ia meyakini bahwa setiap perbuatan diawasi Allah dan akan dipertanggungjawabkan pada Yaumul Hisab',
+          C: 'Ia berharap mendapat hadiah uang dari pemilik dompet',
+          D: 'Ia ingin namanya diumumkan saat upacara bendera'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Keimanan kepada Hari Akhir menumbuhkan kesadaran muraqabah (merasa diawasi Allah Swt.) dan keyakinan akan adanya Yaumul Hisab sehingga mendorong kejujuran meski tanpa pengawasan manusia.'
+      },
+      {
+        id: 12,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 2 • Perilaku Mawas Diri',
+        stimulus: 'Banyak remaja menghabiskan waktu berjam-jam bermain gim tanpa mengenal waktu shalat dan menunda tugas sekolah karena merasa masa muda masih panjang.',
+        question: 'Refleksi iman kepada hari akhir yang paling tepat untuk memperbaiki kebiasaan tersebut adalah ....',
+        options: {
+          A: 'Menunggu masa tua untuk mulai rajin beribadah',
+          B: 'Menyadari bahwa kematian (kiamat sugra) dapat datang kapan saja sehingga waktu harus diisi amal bermanfaat',
+          C: 'Berhenti bergaul dengan semua teman sebaya',
+          D: 'Menganggap urusan dunia tidak penting sama sekali'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Kematian merupakan kiamat sugra yang waktunya dirahasiakan Allah Swt. Kesadaran ini membuat seorang muslim disiplin menjaga shalat dan memanfaatkan waktu sebaik mungkin.'
+      },
+
+      // ======================= BAB 3: ETIKA PERGAULAN & KOMUNIKASI ISLAMI (NO. 13–18) =======================
+      {
+        id: 13,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 3 • Etika Komunikasi Islami',
+        stimulus: 'Di grup WhatsApp kelas, beredar tangkapan layar yang menuduh salah satu pengurus OSIS menggelapkan dana kegiatan. Beberapa siswa langsung ikut berkomentar kasar sebelum mengecek kebenarannya.',
+        question: 'Prinsip komunikasi Islami dalam Q.S. Al-Hujurat/49: 6 yang harus diterapkan untuk menyikapi kabar tersebut adalah ....',
+        options: {
+          A: 'Tasamuh (berdiam diri dan membiarkan berita menyebar)',
+          B: 'Tabayyun (meneliti dan memverifikasi kebenaran berita terlebih dahulu sebelum bertindak)',
+          C: 'Tawadhu (merendahkan diri di hadapan penyebar berita)',
+          D: 'Qana\'ah (menerima setiap kabar tanpa bertanya)'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Q.S. Al-Hujurat/49: 6 memerintahkan orang beriman untuk melakukan tabayyun (klarifikasi/cek fakta) ketika menerima informasi agar tidak menimpakan musibah kepada pihak yang tidak bersalah.'
+      },
+      {
+        id: 14,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 3 • Etika Bermedia Sosial',
+        stimulus: 'Rizky melihat unggahan foto temannya di media sosial yang sedang terpeleset saat lomba, lalu ia menuliskan komentar ejekan yang memicu tawa dan perundungan dari warganet lain.',
+        question: 'Perilaku Rizky tersebut bertentangan dengan ajaran Islam karena termasuk bentuk ....',
+        options: {
+          A: 'Amar ma\'ruf nahi munkar',
+          B: 'Sukhriyah (mengolok-olok) dan perundungan siber (cyberbullying) yang dilarang dalam Q.S. Al-Hujurat/49: 11',
+          C: 'Musyawarah dalam kebaikan',
+          D: 'Kritik membangun secara santun'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Q.S. Al-Hujurat/49: 11 melarang suatu kaum mengolok-olok kaum yang lain, mencela diri sendiri, maupun memanggil dengan gelar yang buruk, baik secara langsung maupun di media sosial.'
+      },
+      {
+        id: 15,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 3 • Etika Pergaulan dengan Teman Sebaya',
+        stimulus: 'Saat jam istirahat, dua teman Aisyah membicarakan keburukan sifat teman sekelas mereka yang tidak hadir. Mereka mengajak Aisyah ikut menimpali pembicaraan tersebut.',
+        question: 'Tindakan paling bijak dan sesuai etika pergaulan Islami yang sebaiknya dilakukan Aisyah adalah ....',
+        options: {
+          A: 'Ikut menambahkan cerita agar dianggap kompak oleh teman',
+          B: 'Merekam pembicaraan mereka lalu menyebarkannya ke media sosial',
+          C: 'Menolak dengan santun, mengingatkan agar tidak berghibah, dan mengalihkan pembicaraan ke hal positif',
+          D: 'Memarahi keduanya dengan kata-kata kasar di depan umum'
+        },
+        answer: 'C',
+        points: 2.5,
+        explanation: 'Ghibah (membicarakan aib saudara di belakangnya) dilarang keras dalam Islam. Seorang muslim hendaknya menjaga kehormatan temannya dan mengingatkan dengan cara yang santun.'
+      },
+      {
+        id: 16,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 3 • Adab terhadap Orang Tua & Guru',
+        stimulus: 'Ketika guru sedang menjelaskan materi di depan kelas, Dimas memiliki pendapat yang berbeda dengan penjelasan yang disampaikan.',
+        question: 'Etika berkomunikasi kepada guru yang mencerminkan prinsip "qaulan kariman" dan "qaulan sadidan" adalah ....',
+        options: {
+          A: 'Langsung memotong pembicaraan guru dengan nada tinggi',
+          B: 'Mengangkat tangan, menunggu dipersilakan, lalu menyampaikan pendapat dengan bahasa sopan dan jujur',
+          C: 'Menggerutu di belakang sambil berbisik kepada teman sebangku',
+          D: 'Menulis sindiran di kolom komentar akun media sosial guru'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Menghormati guru dilakukan dengan menjaga adab berbicara: meminta izin, tidak memotong pembicaraan, dan menyampaikan gagasan dengan kata-kata mulia (qaulan kariman) serta benar (qaulan sadidan).'
+      },
+      {
+        id: 17,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 3 • Etika Pergaulan dengan Lawan Jenis',
+        stimulus: 'Dalam kepanitiaan pentas seni sekolah, siswa laki-laki dan perempuan bekerja sama menyiapkan acara hingga sore hari.',
+        question: 'Batasan pergaulan Islami antara laki-laki dan perempuan yang harus dijaga dalam kegiatan tersebut adalah ....',
+        options: {
+          A: 'Sama sekali tidak boleh berkomunikasi meskipun untuk urusan rapat panitia',
+          B: 'Menjaga pandangan, menutup aurat, berkomunikasi seperlunya secara sopan, serta menghindari berkhalwat (berduaan di tempat sepi)',
+          C: 'Bebas berinteraksi tanpa batas selama berada di lingkungan sekolah',
+          D: 'Hanya siswa laki-laki yang boleh menjadi panitia kegiatan sekolah'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Islam memperbolehkan interaksi laki-laki dan perempuan untuk tujuan positif seperti belajar atau berorganisasi dengan tetap menjaga aurat, menundukkan pandangan, sopan santun, dan menjauhi khalwat.'
+      },
+      {
+        id: 18,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 3 • Etika Komunikasi Islami',
+        stimulus: 'Seorang remaja diminta menasihati adiknya yang sering berbicara ketus kepada ibu. Ia memilih waktu yang tenang dan berbicara dengan lembut sehingga adiknya mau menerima nasihat tersebut.',
+        question: 'Prinsip komunikasi dalam Al-Qur\'an yang diterapkan remaja tersebut adalah ....',
+        options: {
+          A: 'Qaulan Layyinan (perkataan yang lemah lembut dan menyentuh hati)',
+          B: 'Qaulan Tsaqilan (perkataan yang berat)',
+          C: 'Qaulan Zura (perkataan dusta)',
+          D: 'Qaulan Maisura (perkataan yang tergesa-gesa)'
+        },
+        answer: 'A',
+        points: 2.5,
+        explanation: 'Qaulan Layyinan berarti berbicara dengan lemah lembut dan penuh kasih sayang (sebagaimana perintah Allah kepada Nabi Musa dan Harun dalam Q.S. Thaha/20: 44) agar nasihat mudah diterima.'
+      },
+
+      // ======================= BAB 4: AKIKAH DAN KURBAN (NO. 19–24) =======================
+      {
+        id: 19,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 4 • Ketentuan Ibadah Akikah',
+        stimulus: 'Keluarga Pak Hendra dikaruniai sepasang bayi kembar yang terdiri atas satu bayi laki-laki dan satu bayi perempuan. Pada hari ketujuh kelahiran, keluarga tersebut hendak melaksanakan ibadah akikah.',
+        question: 'Jumlah hewan kambing atau domba yang disunnahkan untuk menyembelih akikah kedua bayi tersebut adalah ....',
+        options: {
+          A: '2 ekor kambing',
+          B: '3 ekor kambing',
+          C: '4 ekor kambing',
+          D: '1 ekor kambing saja'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Ketentuan sunnah akikah adalah 2 ekor kambing/domba untuk anak laki-laki dan 1 ekor kambing/domba untuk anak perempuan. Jadi untuk 1 laki-laki + 1 perempuan = 2 + 1 = 3 ekor.'
+      },
+      {
+        id: 20,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 4 • Ketentuan Ibadah Kurban',
+        stimulus: 'Panitia kurban di Masjid Al-Ikhlas menerima seekor sapi sehat dari 7 orang pekurban (mudhahi) yang patungan. Penyembelihan dilakukan pada tanggal 11 Zulhijjah pukul 09.00 pagi.',
+        question: 'Status keabsahan ibadah kurban tersebut menurut syariat Islam adalah ....',
+        options: {
+          A: 'Tidak sah karena sapi tidak boleh digunakan untuk patungan',
+          B: 'Tidak sah karena penyembelihan dilakukan lewat dari tanggal 10 Zulhijjah',
+          C: 'Sah, karena sapi boleh untuk patungan maksimal 7 orang dan waktu penyembelihan masih dalam hari tasyrik (11–13 Zulhijjah)',
+          D: 'Sah, asalkan seluruh dagingnya dimasak terlebih dahulu sebelum dibagikan'
+        },
+        answer: 'C',
+        points: 2.5,
+        explanation: 'Seekor sapi atau unta sah untuk kurban maksimal 7 orang, dan waktu penyembelihan kurban berlangsung mulai setelah shalat Iduladha (10 Zulhijjah) hingga terbenam matahari tanggal 13 Zulhijjah (hari tasyrik).'
+      },
+      {
+        id: 21,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 4 • Syarat Hewan Kurban & Akikah',
+        stimulus: 'Saat memeriksa hewan di pasar ternak, Pak Ridwan menemukan seekor kambing yang memenuhi syarat umur, namun kaki kanannya pincang parah sehingga sulit berjalan.',
+        question: 'Keputusan yang tepat terkait kelayakan kambing tersebut sebagai hewan kurban adalah ....',
+        options: {
+          A: 'Tetap dibeli karena harganya jauh lebih murah',
+          B: 'Tidak layak dijadikan hewan kurban karena cacat pincang yang jelas termasuk cacat yang menggugurkan sahnya kurban',
+          C: 'Layak dijadikan kurban asalkan disembelih pada hari tasyrik terakhir',
+          D: 'Boleh dijadikan kurban jika diniatkan untuk dua orang sekaligus'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Empat cacat yang membuat hewan tidak sah untuk kurban/akikah berdasarkan hadis Nabi saw.: buta sebelah yang jelas, sakit yang jelas, pincang yang jelas, dan kurus kering tak bersumsum.'
+      },
+      {
+        id: 22,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 4 • Perbedaan Kurban & Akikah',
+        stimulus: 'Bu Aminah sedang menyiapkan acara tasyakuran akikah putrinya, sementara di bulan Zulhijjah keluarganya juga rutin mengikuti ibadah kurban di masjid.',
+        question: 'Perbedaan tata cara pembagian daging antara akikah dan kurban yang lazim dan sesuai sunnah adalah ....',
+        options: {
+          A: 'Daging akikah diutamakan dibagikan dalam keadaan sudah dimasak, sedangkan daging kurban umumnya dibagikan dalam keadaan mentah',
+          B: 'Daging akikah wajib dibagikan mentah, sedangkan daging kurban dilarang dimakan oleh orang yang berkurban',
+          C: 'Keduanya tidak boleh diberikan kepada tetangga yang berkecukupan',
+          D: 'Daging akikah hanya boleh dimakan oleh keluarga inti saja'
+        },
+        answer: 'A',
+        points: 2.5,
+        explanation: 'Salah satu perbedaan praktik akikah dan kurban adalah daging akikah sunnah dimasak terlebih dahulu sebelum dibagikan/dihidangkan, sedangkan daging kurban umumnya dibagikan dalam bentuk segar (mentah).'
+      },
+      {
+        id: 23,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 4 • Tata Cara Penyembelihan Hewan',
+        stimulus: 'Dalam praktik penyembelihan hewan sesuai syariat Islam, juru sembelih wajib menajamkan pisau di luar pandangan hewan, menghadapkan hewan ke arah kiblat, membaca basmalah, dan memotong bagian leher secara cepat.',
+        question: 'Tiga saluran pada leher hewan yang wajib terputus agar sembelihan sah dan halal adalah ....',
+        options: {
+          A: 'Tulang leher, sumsum, dan kulit luar',
+          B: 'Saluran napas (halqum), saluran makanan (mari\'), dan dua urat leher (wadajain)',
+          C: 'Telinga, tanduk, dan pangkal kepala',
+          D: 'Saluran napas saja tanpa mengenai pembuluh darah'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Penyembelihan syar\'i mengharuskan terputusnya saluran pernapasan (halqum), saluran pencernaan/makanan (mari\'), serta dua urat nadi/pembuluh darah utama di leher (wadajain) dengan sekali tebasan tajam tanpa memutus tulang leher.'
+      },
+      {
+        id: 24,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 4 • Hikmah Kurban & Akikah',
+        stimulus: 'Setiap Iduladha, warga di desa Sukamaju bergotong royong menyembelih dan mendistribusikan paket daging kurban hingga ke pelosok dusun yang jarang mengonsumsi daging.',
+        question: 'Nilai sosial yang paling menonjol dari pelaksanaan ibadah kurban tersebut adalah ....',
+        options: {
+          A: 'Menunjukkan kekayaan individu kepada warga sekitar',
+          B: 'Menumbuhkan empati, pemerataan gizi, dan mempererat solidaritas sosial antarwarga',
+          C: 'Menggantikan kewajiban membayar zakat fitrah',
+          D: 'Membatasi hubungan antarwarga hanya setahun sekali'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Kurban merupakan wujud ketakwaan vertikal kepada Allah sekaligus kepedulian horizontal (sosial) untuk berbagi kebahagiaan dan mempererat ukhuwah di masyarakat.'
+      },
+
+      // ======================= BAB 5: PERADABAN DAULAH USMANI (NO. 25–30) =======================
+      {
+        id: 25,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 5 • Sejarah Berdirinya Daulah Usmani',
+        stimulus: 'Daulah Usmani bermula dari kabilah Kayi yang dipimpin oleh Ertugrul. Setelah wafat, kepemimpinan dilanjutkan oleh putranya yang kemudian memproklamasikan berdirinya Daulah Usmani pada tahun 1299 M.',
+        question: 'Tokoh pendiri sekaligus sultan pertama Daulah Usmani yang namanya diabadikan menjadi nama dinasti tersebut adalah ....',
+        options: {
+          A: 'Usman bin Ertugrul (Usman I)',
+          B: 'Orhan bin Usman',
+          C: 'Murad I',
+          D: 'Bayazid I'
+        },
+        answer: 'A',
+        points: 2.5,
+        explanation: 'Usman bin Ertugrul (Sultan Usman I) merupakan pendiri Daulah Usmani pada akhir abad ke-13 (sekitar 1299 M) di wilayah Anatolia.'
+      },
+      {
+        id: 26,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 5 • Masa Keemasan Daulah Usmani',
+        stimulus: 'Pada tahun 1453 M, kota Konstantinopel yang memiliki benteng pertahanan berlapis dan dianggap mustahil ditembus akhirnya berhasil ditaklukkan oleh pasukan Daulah Usmani di bawah pimpinan seorang sultan muda berusia 21 tahun.',
+        question: 'Sultan Daulah Usmani yang berhasil menaklukkan Konstantinopel dan dijuluki "Al-Fatih" (Sang Penakluk) adalah ....',
+        options: {
+          A: 'Sultan Selim I',
+          B: 'Sultan Muhammad II (Muhammad Al-Fatih)',
+          C: 'Sultan Abdul Hamid II',
+          D: 'Sultan Mahmud II'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Sultan Muhammad II (Muhammad Al-Fatih) menaklukkan Konstantinopel pada 29 Mei 1453 M dan mengubah nama kota tersebut menjadi Istanbul.'
+      },
+      {
+        id: 27,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 5 • Masa Keemasan Daulah Usmani',
+        stimulus: 'Setelah Konstantinopel dikuasai, Sultan Muhammad Al-Fatih memberikan jaminan keamanan, kebebasan beragama, dan perlindungan tempat ibadah kepada penduduk non-Muslim di kota tersebut.',
+        question: 'Keteladanan kepemimpinan yang dapat dipetik pelajar dari kebijakan Sultan Muhammad Al-Fatih tersebut adalah ....',
+        options: {
+          A: 'Kemenangan diraih dengan menghapus seluruh budaya masyarakat setempat',
+          B: 'Kepemimpinan Islam menjunjung tinggi toleransi, keadilan, dan perlindungan hak asasi manusia',
+          C: 'Kekuatan militer adalah satu-satunya cara mempertahankan negara',
+          D: 'Pemimpin tidak perlu mendengarkan nasihat para ulama'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Sultan Muhammad Al-Fatih menunjukkan sikap ksatria dan toleran dengan menjamin kebebasan beribadah penduduk Kristen dan Yahudi di Istanbul setelah penaklukan.'
+      },
+      {
+        id: 28,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 5 • Kejayaan Hukum & Pemerintahan Usmani',
+        stimulus: 'Pada abad ke-16 M, Daulah Usmani mencapai puncak kejayaan wilayah, ekonomi, dan penataan undang-undang negara yang sistematis sehingga sang sultan mendapat gelar "Al-Qanuni" (Pembuat Undang-Undang).',
+        question: 'Nama sultan Daulah Usmani yang memperoleh gelar Al-Qanuni tersebut adalah ....',
+        options: {
+          A: 'Sultan Sulaiman I',
+          B: 'Sultan Murad II',
+          C: 'Sultan Bayazid II',
+          D: 'Sultan Mustafa I'
+        },
+        answer: 'A',
+        points: 2.5,
+        explanation: 'Sultan Sulaiman I dijuluki Al-Qanuni karena jasanya menyusun kitab undang-undang (Qanun) yang adil dan mengantarkan Daulah Usmani ke puncak keemasan.'
+      },
+      {
+        id: 29,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 5 • Seni Arsitektur & Ilmu Pengetahuan Usmani',
+        stimulus: 'Peradaban Daulah Usmani meninggalkan warisan arsitektur megah di Istanbul, seperti Masjid Sultan Ahmed (Masjid Biru / Blue Mosque), Masjid Suleymaniye, serta alih fungsi Hagia Sophia menjadi masjid.',
+        question: 'Tokoh arsitek agung Daulah Usmani yang merancang ratusan karya monumental termasuk Masjid Suleymaniye dan Masjid Selimiye adalah ....',
+        options: {
+          A: 'Mimar Sinan',
+          B: 'Ibnu Sina',
+          C: 'Al-Khawarizmi',
+          D: 'Ibnu Battutah'
+        },
+        answer: 'A',
+        points: 2.5,
+        explanation: 'Mimar Sinan adalah kepala arsitek kesultanan pada masa Sultan Sulaiman Al-Qanuni yang karya-karya kubah dan menaranya menjadi puncak keindahan arsitektur Islam.'
+      },
+      {
+        id: 30,
+        section: 'A',
+        type: 'PG',
+        bab: 'Bab 5 • Ibrah Peradaban Daulah Usmani',
+        stimulus: 'Kemajuan pesat Daulah Usmani didukung oleh perpaduan antara iman yang kuat, penguasaan ilmu pengetahuan dan teknologi militer/maritim, serta kedisiplinan tinggi. Sebaliknya, kemundurannya dipicu oleh melemahnya semangat belajar, konflik internal, dan gaya hidup mewah.',
+        question: 'Pelajaran (ibrah) paling relevan bagi generasi muda Indonesia dari pasang surut peradaban Daulah Usmani adalah ....',
+        options: {
+          A: 'Membanggakan kejayaan masa lalu tanpa perlu berinovasi di masa kini',
+          B: 'Kemajuan bangsa membutuhkan perpaduan iman, akhlak mulia, penguasaan sains-teknologi, dan persatuan',
+          C: 'Menutup diri dari perkembangan ilmu pengetahuan modern',
+          D: 'Mengutamakan kepentingan pribadi di atas kepentingan bersama'
+        },
+        answer: 'B',
+        points: 2.5,
+        explanation: 'Ibrah sejarah Daulah Usmani mengajarkan bahwa kejayaan lahir dari keseimbangan spiritualitas, penguasaan ilmu pengetahuan dan teknologi, kepemimpinan adil, serta persatuan.'
+      },
+
+      // ======================= BAGIAN B: 2 SOAL PILIHAN GANDA KOMPLEKS (NO. 31–32) =======================
+      {
+        id: 31,
+        section: 'B',
+        type: 'PGK',
+        bab: 'Bab 1 & 3 • Hukum Tajwid dan Etika Bermedia Sosial',
+        stimulus: 'Cermati studi kasus berikut:\nDalam kegiatan ekstrakurikuler Rohis, siswa kelas 9 mengadakan kajian tadarus Q.S. Al-Mujadilah/58: 11 sekaligus diskusi literasi digital Islami agar remaja bijak menggunakan media sosial.',
+        question: 'Pilihlah DUA atau LEBIH pernyataan yang BENAR terkait hukum bacaan tajwid dan etika bermedia sosial Islami di bawah ini!',
+        options: {
+          A: 'Lafaz "يَا أَيُّهَا الَّذِينَ آمَنُوا" mengandung hukum bacaan Mad Jaiz Munfashil karena huruf mad bertemu hamzah di kata yang terpisah.',
+          B: 'Melakukan tabayyun (cek kebenaran informasi) sebelum membagikan berita di grup kelas merupakan wujud pengamalan Q.S. Al-Hujurat/49: 6.',
+          C: 'Mengunggah komentar sindiran terhadap teman di media sosial diperbolehkan selama menggunakan akun samaran.',
+          D: 'Lafaz "عَلِيمٌ خَبِيرٌ" ketika diwaqafkan pada kata "خَبِيرٌ" dibaca panjang 2, 4, atau 6 harakat sebagai Mad Arid Lissukun.',
+          E: 'Mad Wajib Muttashil terjadi apabila huruf mad bertemu huruf bertasydid dalam satu kalimat.'
+        },
+        answers: ['A', 'B', 'D'],
+        points: 7.5,
+        explanation: 'Pernyataan A, B, dan D benar. Pernyataan C salah karena menyindir/merundung tetap dilarang meski memakai akun anonim. Pernyataan E salah karena Mad Wajib Muttashil terjadi jika huruf mad bertemu hamzah dalam satu kata.'
+      },
+      {
+        id: 32,
+        section: 'B',
+        type: 'PGK',
+        bab: 'Bab 4 • Ketentuan Ibadah Akikah dan Kurban',
+        stimulus: 'Cermati studi kasus berikut:\nPada bulan Zulhijjah, keluarga Pak Arman berencana melaksanakan ibadah kurban. Di sisi lain, adik Pak Arman baru saja dikaruniai seorang anak laki-laki dan hendak melaksanakan akikah.',
+        question: 'Pilihlah DUA atau LEBIH pernyataan yang SESUAI dengan syariat Islam mengenai ibadah kurban dan akikah!',
+        options: {
+          A: 'Waktu pelaksanaan penyembelihan hewan kurban adalah tanggal 10 Zulhijjah setelah shalat Iduladha hingga terbenam matahari tanggal 13 Zulhijjah.',
+          B: 'Sunnah akikah untuk anak laki-laki adalah menyembelih 2 ekor kambing atau domba yang sehat dan tidak cacat.',
+          C: 'Seekor kambing boleh digunakan untuk berkurban secara patungan oleh 7 orang anggota keluarga.',
+          D: 'Penyembelih wajib menggunakan pisau yang tajam, menghadapkan hewan ke kiblat, serta membaca basmalah saat menyembelih.',
+          E: 'Daging kurban seluruhnya wajib dimakan oleh orang yang berkurban dan haram dibagikan kepada fakir miskin.'
+        },
+        answers: ['A', 'B', 'D'],
+        points: 7.5,
+        explanation: 'Pernyataan A, B, dan D sesuai dengan ketentuan syariat Islam. Pernyataan C keliru karena kambing hanya untuk 1 orang (yang boleh patungan 7 orang adalah sapi/unta), sedangkan pernyataan E keliru karena daging kurban disunnahkan dibagikan kepada fakir miskin dan masyarakat.'
+      },
+
+      // ======================= BAGIAN C: 1 SOAL MENJODOHKAN (NO. 33) =======================
+      {
+        id: 33,
+        section: 'C',
+        type: 'MATCH',
+        bab: 'Lintas Bab • Konsep & Tokoh Inti PAI Kelas 9',
+        stimulus: 'Perhatikan lima pernyataan/deskripsi peristiwa dan tokoh pada kolom kiri berikut. Pasangkan setiap pernyataan dengan istilah atau nama tokoh yang paling tepat pada pilihan kolom kanan!',
+        question: 'Jodohkan 5 pernyataan berikut dengan pasangan jawaban yang benar:',
+        points: 10,
+        pairs: [
+          {
+            id: 'p1',
+            left: 'Alam kubur yang menjadi batas pemisah antara kehidupan dunia dan kehidupan akhirat.',
+            correctRight: 'Yaumul Barzakh'
+          },
+          {
+            id: 'p2',
+            left: 'Hari dibangkitkannya seluruh manusia dari alam kubur setelah tiupan sangkakala kedua.',
+            correctRight: 'Yaumul Ba\'ats'
+          },
+          {
+            id: 'p3',
+            left: 'Sikap meneliti dan memverifikasi kebenaran suatu berita sebelum menyebarkannya.',
+            correctRight: 'Tabayyun'
+          },
+          {
+            id: 'p4',
+            left: 'Sultan muda Daulah Usmani yang berhasil menaklukkan kota Konstantinopel pada tahun 1453 M.',
+            correctRight: 'Sultan Muhammad Al-Fatih'
+          },
+          {
+            id: 'p5',
+            left: 'Sultan Daulah Usmani yang menyusun undang-undang negara secara sistematis sehingga dijuluki Al-Qanuni.',
+            correctRight: 'Sultan Sulaiman I'
+          }
+        ],
+        rightOptions: [
+          'Yaumul Barzakh',
+          'Yaumul Ba\'ats',
+          'Tabayyun',
+          'Sultan Muhammad Al-Fatih',
+          'Sultan Sulaiman I'
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * STATE APLIKASI
+     * =========================================================================
+     */
+    const appState = {
+      currentIndex: 0, // indeks soal aktif (0..32)
+      viewMode: 'SINGLE', // 'SINGLE' | 'ALL'
+      pgAnswers: {}, // { [id]: 'A'|'B'|'C'|'D' }
+      pgkAnswers: {}, // { [id]: ['A', 'B'] }
+      matchAnswers: {}, // { [pairId]: 'Yaumul Barzakh' }
+      flagged: {}, // { [id]: true }
+      isGraded: false,
+      evaluation: {}, // { [id]: { isCorrect, earned, max } }
+      // Stopwatch state
+      elapsedSeconds: 0,
+      isTimerRunning: true,
+      timerInterval: null
+    };
+
+    /**
+     * =========================================================================
+     * STOPWATCH REAL-TIME (MULAI / JEDA / RESET)
+     * =========================================================================
+     */
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startStopwatch() {
+      if (appState.timerInterval) clearInterval(appState.timerInterval);
+      appState.isTimerRunning = true;
+      updateStopwatchButtonUI();
+
+      appState.timerInterval = setInterval(() => {
+        if (appState.isTimerRunning && !appState.isGraded) {
+          appState.elapsedSeconds++;
+          document.getElementById('stopwatchDisplay').textContent = formatTime(appState.elapsedSeconds);
+        }
+      }, 1000);
+    }
+
+    function toggleStopwatch() {
+      if (appState.isGraded) {
+        showToast('Latihan sudah dikoreksi. Tekan "Ulangi Latihan" untuk memulai waktu baru.', 'info');
+        return;
+      }
+      appState.isTimerRunning = !appState.isTimerRunning;
+      updateStopwatchButtonUI();
+    }
+
+    function resetStopwatch() {
+      if (appState.isGraded) return;
+      appState.elapsedSeconds = 0;
+      document.getElementById('stopwatchDisplay').textContent = '00:00';
+      showToast('Stopwatch direset ke 00:00.', 'info');
+    }
+
+    function updateStopwatchButtonUI() {
+      const btn = document.getElementById('stopwatchToggleBtn');
+      if (!btn) return;
+      if (appState.isTimerRunning) {
+        btn.textContent = 'Jeda';
+        btn.className = 'px-2 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition cursor-pointer';
+      } else {
+        btn.textContent = 'Mulai';
+        btn.className = 'px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition cursor-pointer';
+      }
+    }
+
+    /**
+     * =========================================================================
+     * TOAST NOTIFIKASI (PENGGANTI alert())
+     * =========================================================================
+     */
+    let toastTimer = null;
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastBox');
+      const content = document.getElementById('toastContent');
+      const badge = document.getElementById('toastBadge');
+      const text = document.getElementById('toastText');
+
+      text.textContent = msg;
+      if (type === 'warning') {
+        content.className = 'rounded-2xl px-4 py-3 shadow-xl border bg-amber-50 border-amber-300 flex items-center gap-3 text-sm font-medium text-amber-950';
+        badge.className = 'w-6 h-6 rounded-full bg-amber-200 text-amber-800 flex items-center justify-center font-bold text-xs shrink-0';
+        badge.textContent = '!';
+      } else if (type === 'success') {
+        content.className = 'rounded-2xl px-4 py-3 shadow-xl border bg-emerald-50 border-emerald-300 flex items-center gap-3 text-sm font-medium text-emerald-950';
+        badge.className = 'w-6 h-6 rounded-full bg-emerald-200 text-emerald-800 flex items-center justify-center font-bold text-xs shrink-0';
+        badge.textContent = '✓';
+      } else {
+        content.className = 'rounded-2xl px-4 py-3 shadow-xl border bg-white border-blue-200 flex items-center gap-3 text-sm font-medium text-slate-800';
+        badge.className = 'w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0';
+        badge.textContent = 'i';
+      }
+
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3600);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBox').classList.add('hidden');
+    }
+
+    /**
+     * =========================================================================
+     * STATUS TERJAWAB & PROGRES
+     * =========================================================================
+     */
+    function isQuestionAnswered(q) {
+      if (q.type === 'PG') {
+        return Boolean(appState.pgAnswers[q.id]);
+      }
+      if (q.type === 'PGK') {
+        return Array.isArray(appState.pgkAnswers[q.id]) && appState.pgkAnswers[q.id].length > 0;
+      }
+      if (q.type === 'MATCH') {
+        return q.pairs.every(p => Boolean(appState.matchAnswers[p.id]));
+      }
+      return false;
+    }
+
+    function getAnsweredCount() {
+      return QUESTIONS.filter(isQuestionAnswered).length;
+    }
+
+    function updateProgressAndGrids() {
+      const answered = getAnsweredCount();
+      const total = QUESTIONS.length;
+      const pct = Math.round((answered / total) * 100);
+
+      document.getElementById('progressLabel').textContent = `Terjawab: ${answered} dari ${total} soal`;
+      document.getElementById('progressPercent').textContent = `${pct}%`;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+
+      renderAllNavigationGrids();
+      updateFlagButtonUI();
+    }
+
+    /**
+     * =========================================================================
+     * RENDER GRID NAVIGASI NOMOR SOAL (SIDEBAR & MODAL)
+     * =========================================================================
+     */
+    function buildGridHTML(items) {
+      return items.map(q => {
+        const idx = q.id - 1;
+        const isCurrent = appState.viewMode === 'SINGLE' && appState.currentIndex === idx;
+        const answered = isQuestionAnswered(q);
+        const flagged = Boolean(appState.flagged[q.id]);
+
+        let colorClass = 'bg-white text-slate-700 border-slate-300 hover:bg-blue-50';
+
+        if (appState.isGraded && appState.evaluation[q.id]) {
+          colorClass = appState.evaluation[q.id].isCorrect
+            ? 'bg-emerald-600 text-white border-emerald-600 font-bold'
+            : 'bg-rose-600 text-white border-rose-600 font-bold';
+        } else if (flagged) {
+          colorClass = 'bg-amber-400 text-slate-900 border-amber-500 font-bold';
+        } else if (answered) {
+          colorClass = 'bg-blue-600 text-white border-blue-600 font-bold';
+        }
+
+        const activeRing = isCurrent ? 'ring-2 ring-offset-1 ring-blue-700 scale-105' : '';
+
+        return `
+          <button
+            type="button"
+            onclick="goToQuestion(${q.id})"
+            class="h-9 rounded-xl border text-xs transition cursor-pointer flex items-center justify-center ${colorClass} ${activeRing}"
+          >
+            ${q.id}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderAllNavigationGrids() {
+      const pgItems = QUESTIONS.filter(q => q.type === 'PG');
+      const pgkItems = QUESTIONS.filter(q => q.type === 'PGK');
+      const matchItems = QUESTIONS.filter(q => q.type === 'MATCH');
+
+      const pgHTML = buildGridHTML(pgItems);
+      const pgkHTML = buildGridHTML(pgkItems);
+      const matchHTML = buildGridHTML(matchItems);
+
+      document.getElementById('sideGridPG').innerHTML = pgHTML;
+      document.getElementById('sideGridPGK').innerHTML = pgkHTML;
+      document.getElementById('sideGridMATCH').innerHTML = matchHTML;
+
+      document.getElementById('mapGridPG').innerHTML = pgHTML;
+      document.getElementById('mapGridPGK').innerHTML = pgkHTML;
+      document.getElementById('mapGridMATCH').innerHTML = matchHTML;
+    }
+
+    /**
+     * =========================================================================
+     * NAVIGASI SOAL & MODE TAMPILAN
+     * =========================================================================
+     */
+    function goToQuestion(questionId) {
+      const targetIndex = questionId - 1;
+      if (targetIndex < 0 || targetIndex >= QUESTIONS.length) return;
+
+      closeMapModal();
+
+      if (appState.viewMode === 'SINGLE') {
+        appState.currentIndex = targetIndex;
+        renderWorkspace();
+        updateProgressAndGrids();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const el = document.getElementById(`q-card-${questionId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function navigateStep(delta) {
+      const nextIdx = appState.currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < QUESTIONS.length) {
+        appState.currentIndex = nextIdx;
+        renderWorkspace();
+        updateProgressAndGrids();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+
+      document.querySelectorAll('.mode-pill').forEach(btn => {
+        const isActive = btn.dataset.mode === mode;
+        btn.className = isActive
+          ? 'mode-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition cursor-pointer'
+          : 'mode-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 transition cursor-pointer';
+      });
+
+      const singleControls = document.getElementById('singleNavControls');
+      if (mode === 'SINGLE') {
+        singleControls.classList.remove('hidden');
+      } else {
+        singleControls.classList.add('hidden');
+      }
+
+      renderWorkspace();
+      updateProgressAndGrids();
+    }
+
+    function toggleCurrentFlag() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+      appState.flagged[q.id] = !appState.flagged[q.id];
+      updateProgressAndGrids();
+    }
+
+    function updateFlagButtonUI() {
+      const q = QUESTIONS[appState.currentIndex];
+      const btn = document.getElementById('flagBtn');
+      const label = document.getElementById('flagBtnLabel');
+      if (!q || !btn || !label) return;
+
+      const isFlagged = Boolean(appState.flagged[q.id]);
+      if (isFlagged) {
+        btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-amber-500 bg-amber-400 text-slate-900 font-extrabold text-xs sm:text-sm transition cursor-pointer';
+        label.textContent = 'Ditandai Ragu';
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm transition cursor-pointer';
+        label.textContent = 'Ragu-ragu';
+      }
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      if (prevBtn) prevBtn.disabled = appState.currentIndex === 0;
+      if (nextBtn) nextBtn.disabled = appState.currentIndex === QUESTIONS.length - 1;
+    }
+
+    /**
+     * =========================================================================
+     * RENDER KARTU SOAL (PG TUNGGAL, PG KOMPLEKS, MENJODOHKAN + PEMBAHASAN)
+     * =========================================================================
+     */
+    function renderSingleQuestionCard(q) {
+      let typeBadge = 'Bagian A • Pilihan Ganda';
+      let badgeColors = 'bg-blue-100 text-blue-800';
+
+      if (q.type === 'PGK') {
+        typeBadge = 'Bagian B • Pilihan Ganda Kompleks';
+        badgeColors = 'bg-sky-100 text-sky-900 border border-sky-200';
+      } else if (q.type === 'MATCH') {
+        typeBadge = 'Bagian C • Menjodohkan';
+        badgeColors = 'bg-indigo-100 text-indigo-900 border border-indigo-200';
+      }
+
+      // Render Stimulus Literasi / Dalil
+      const stimulusHTML = q.stimulus
+        ? `<div class="mt-3.5 p-4 rounded-2xl bg-blue-50/75 border border-blue-100 text-slate-700 text-xs sm:text-sm leading-relaxed whitespace-pre-line">${q.stimulus}</div>`
+        : '';
+
+      // Render Area Jawaban Berdasarkan Tipe Soal
+      let answerAreaHTML = '';
+
+      if (q.type === 'PG') {
+        const selected = appState.pgAnswers[q.id];
+        answerAreaHTML = `
+          <div class="mt-4 space-y-2.5">
+            ${Object.entries(q.options).map(([key, text]) => {
+              const isSelected = selected === key;
+              let cardStyle = 'bg-white hover:bg-blue-50/70 border-slate-200 text-slate-800';
+              let circleStyle = 'bg-slate-100 text-slate-700 border-slate-300';
+
+              if (appState.isGraded) {
+                if (key === q.answer) {
+                  cardStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+                  circleStyle = 'bg-emerald-600 text-white border-emerald-600';
+                } else if (isSelected && key !== q.answer) {
+                  cardStyle = 'bg-rose-50 border-rose-500 text-rose-950';
+                  circleStyle = 'bg-rose-600 text-white border-rose-600';
+                }
+              } else if (isSelected) {
+                cardStyle = 'bg-blue-50 border-blue-600 text-blue-950 font-semibold ring-2 ring-blue-500/20';
+                circleStyle = 'bg-blue-600 text-white border-blue-600';
+              }
+
+              return `
+                <button
+                  type="button"
+                  onclick="handleSelectPG(${q.id}, '${key}')"
+                  class="w-full text-left p-3.5 sm:p-4 rounded-2xl border transition flex items-start gap-3 cursor-pointer ${cardStyle}"
+                >
+                  <span class="w-7 h-7 rounded-xl border flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${circleStyle}">
+                    ${key}
+                  </span>
+                  <span class="text-sm leading-relaxed flex-1">${text}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (q.type === 'PGK') {
+        const chosen = appState.pgkAnswers[q.id] || [];
+        answerAreaHTML = `
+          <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs font-bold">
+            Petunjuk: Centang lebih dari satu pernyataan yang benar
+          </div>
+          <div class="mt-3 space-y-2.5">
+            ${Object.entries(q.options).map(([key, text]) => {
+              const isChecked = chosen.includes(key);
+              const isKeyRight = q.answers.includes(key);
+              let rowStyle = 'bg-white hover:bg-blue-50/70 border-slate-200 text-slate-800';
+
+              if (appState.isGraded) {
+                if (isKeyRight) {
+                  rowStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+                } else if (isChecked && !isKeyRight) {
+                  rowStyle = 'bg-rose-50 border-rose-500 text-rose-950';
+                }
+              } else if (isChecked) {
+                rowStyle = 'bg-blue-50 border-blue-600 text-blue-950 font-semibold ring-2 ring-blue-500/20';
+              }
+
+              return `
+                <label class="w-full text-left p-3.5 sm:p-4 rounded-2xl border transition flex items-start gap-3 cursor-pointer select-none ${rowStyle}">
+                  <input
+                    type="checkbox"
+                    ${isChecked ? 'checked' : ''}
+                    onchange="handleTogglePGK(${q.id}, '${key}')"
+                    class="mt-1 w-4 h-4 rounded accent-blue-600 shrink-0 cursor-pointer"
+                  />
+                  <span class="w-6 h-6 rounded-lg bg-slate-100 border border-slate-300 text-slate-700 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">
+                    ${key}
+                  </span>
+                  <span class="text-sm leading-relaxed flex-1">${text}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (q.type === 'MATCH') {
+        answerAreaHTML = `
+          <div class="mt-4 space-y-3">
+            ${q.pairs.map((pair, idx) => {
+              const val = appState.matchAnswers[pair.id] || '';
+              const isPairRight = appState.isGraded && val === pair.correctRight;
+              const isPairWrong = appState.isGraded && val !== pair.correctRight;
+
+              let boxBorder = 'border-slate-200 bg-slate-50/60';
+              if (isPairRight) boxBorder = 'border-emerald-400 bg-emerald-50/70';
+              if (isPairWrong) boxBorder = 'border-rose-400 bg-rose-50/70';
+
+              return `
+                <div class="p-3.5 sm:p-4 rounded-2xl border ${boxBorder} transition">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-2.5 sm:w-3/5">
+                      <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                        ${idx + 1}
+                      </span>
+                      <span class="text-sm font-medium text-slate-800 leading-snug">${pair.left}</span>
+                    </div>
+                    <div class="sm:w-2/5">
+                      <select
+                        onchange="handleSelectMatch('${pair.id}', this.value)"
+                        class="w-full px-3 py-2.5 rounded-xl bg-white border border-blue-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 cursor-pointer"
+                      >
+                        <option value="">-- Pilih pasangan --</option>
+                        ${q.rightOptions.map(opt => `
+                          <option value="${escapeAttr(opt)}" ${val === opt ? 'selected' : ''}>${opt}</option>
+                        `).join('')}
+                      </select>
+                      ${appState.isGraded ? `
+                        <div class="mt-1.5 text-xs font-bold ${isPairRight ? 'text-emerald-700' : 'text-rose-700'}">
+                          ${isPairRight ? `✓ Benar (${pair.correctRight})` : `✗ Kunci: ${pair.correctRight}`}
+                        </div>
+                      ` : ''}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      // Render Pembahasan Setelah Dikoreksi
+      let explanationHTML = '';
+      if (appState.isGraded && appState.evaluation[q.id]) {
+        const ev = appState.evaluation[q.id];
+        const statusStyle = ev.isCorrect
+          ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+          : 'bg-rose-50 border-rose-200 text-rose-950';
+        const statusTitle = ev.isCorrect
+          ? `Jawaban Tepat (+${ev.earned} poin)`
+          : `Perlu Koreksi (${ev.earned} / ${ev.max} poin)`;
+
+        let keyInfo = '';
+        if (q.type === 'PG') {
+          keyInfo = `Kunci Jawaban: <strong>${q.answer}</strong>. `;
+        } else if (q.type === 'PGK') {
+          keyInfo = `Kunci Jawaban Benar: <strong>${q.answers.join(', ')}</strong>. `;
+        } else if (q.type === 'MATCH') {
+          keyInfo = `Pasangan Tepat: ${q.pairs.map((p, i) => `(${i + 1}) <strong>${p.correctRight}</strong>`).join(', ')}. `;
+        }
+
+        const expBody = q.explanation || 'Seluruh pasangan mencerminkan konsep inti materi PAI Kelas 9 Kurikulum Merdeka.';
+
+        explanationHTML = `
+          <div class="mt-5 p-4 rounded-2xl border ${statusStyle} text-xs sm:text-sm leading-relaxed">
+            <div class="font-extrabold mb-1">${statusTitle}</div>
+            <div class="text-slate-700">${keyInfo}${expBody}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <article id="q-card-${q.id}" class="bg-white rounded-3xl p-5 sm:p-7 border border-blue-100 shadow-sm animate-slide-up">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-blue-600 text-white text-xs font-extrabold">
+                Soal No. ${q.id} / ${QUESTIONS.length}
+              </span>
+              <span class="px-2.5 py-1 rounded-xl text-xs font-bold ${badgeColors}">
+                ${typeBadge}
+              </span>
+            </div>
+            <span class="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">
+              ${q.bab}
+            </span>
+          </div>
+
+          ${stimulusHTML}
+
+          <h2 class="mt-4 text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
+            ${q.question}
+          </h2>
+
+          ${answerAreaHTML}
+          ${explanationHTML}
+        </article>
+      `;
+    }
+
+    function renderWorkspace() {
+      const workspace = document.getElementById('quizWorkspace');
+      if (!workspace) return;
+
+      if (appState.viewMode === 'SINGLE') {
+        const q = QUESTIONS[appState.currentIndex];
+        workspace.innerHTML = renderSingleQuestionCard(q);
+      } else {
+        workspace.innerHTML = QUESTIONS.map(renderSingleQuestionCard).join('');
+      }
+    }
+
+    function escapeAttr(val) {
+      return String(val).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    /**
+     * =========================================================================
+     * INTERAKSI JAWABAN PENGGUNA
+     * =========================================================================
+     */
+    function handleSelectPG(id, key) {
+      if (appState.isGraded) {
+        showToast('Kuis sudah dikoreksi. Tekan "Ulangi Latihan" untuk mengerjakan ulang.', 'info');
+        return;
+      }
+      appState.pgAnswers[id] = key;
+      renderWorkspace();
+      updateProgressAndGrids();
+    }
+
+    function handleTogglePGK(id, key) {
+      if (appState.isGraded) {
+        renderWorkspace();
+        showToast('Kuis sudah dikoreksi. Tekan "Ulangi Latihan" untuk mengerjakan ulang.', 'info');
+        return;
+      }
+      const set = new Set(appState.pgkAnswers[id] || []);
+      if (set.has(key)) set.delete(key);
+      else set.add(key);
+      appState.pgkAnswers[id] = Array.from(set).sort();
+      renderWorkspace();
+      updateProgressAndGrids();
+    }
+
+    function handleSelectMatch(pairId, value) {
+      if (appState.isGraded) {
+        renderWorkspace();
+        showToast('Kuis sudah dikoreksi. Tekan "Ulangi Latihan" untuk mengerjakan ulang.', 'info');
+        return;
+      }
+      if (value) appState.matchAnswers[pairId] = value;
+      else delete appState.matchAnswers[pairId];
+      updateProgressAndGrids();
+    }
+
+    /**
+     * =========================================================================
+     * MODAL & KOREKSI NILAI AKHIR (SKALA 0–100)
+     * =========================================================================
+     */
+    function openFinishModal() {
+      if (appState.isGraded) {
+        document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      const answered = getAnsweredCount();
+      const unanswered = QUESTIONS.length - answered;
+      const flaggedCount = Object.values(appState.flagged).filter(Boolean).length;
+
+      const descEl = document.getElementById('finishModalDesc');
+      if (unanswered > 0) {
+        descEl.innerHTML = `Masih terdapat <strong class="text-rose-600">${unanswered} soal yang belum dijawab</strong>. Kamu tetap bisa mengoreksi sekarang atau kembali memeriksa soal yang kosong.`;
+      } else {
+        descEl.textContent = 'Semua 33 soal sudah terisi! Klik "Ya, Koreksi Nilai" untuk melihat skor akhir dan pembahasan lengkap.';
+      }
+
+      document.getElementById('finishModalStats').innerHTML = `
+        <div class="flex justify-between"><span>Soal Terjawab:</span><strong>${answered} / ${QUESTIONS.length} soal</strong></div>
+        <div class="flex justify-between"><span>Soal Kosong:</span><strong>${unanswered} soal</strong></div>
+        <div class="flex justify-between"><span>Ditandai Ragu-ragu:</span><strong>${flaggedCount} soal</strong></div>
+        <div class="flex justify-between"><span>Waktu Pengerjaan:</span><strong class="font-mono">${formatTime(appState.elapsedSeconds)}</strong></div>
+      `;
+
+      const modal = document.getElementById('finishModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFinishModal() {
+      const modal = document.getElementById('finishModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmGradeQuiz() {
+      closeFinishModal();
+
+      let totalEarned = 0;
+      let totalMax = 0;
+      let fullyCorrectCount = 0;
+      const evalMap = {};
+
+      QUESTIONS.forEach(q => {
+        totalMax += q.points;
+
+        if (q.type === 'PG') {
+          const ok = appState.pgAnswers[q.id] === q.answer;
+          const earned = ok ? q.points : 0;
+          totalEarned += earned;
+          if (ok) fullyCorrectCount++;
+          evalMap[q.id] = { isCorrect: ok, earned, max: q.points };
+        } else if (q.type === 'PGK') {
+          const picked = [...(appState.pgkAnswers[q.id] || [])].sort();
+          const keys = [...q.answers].sort();
+          const exact = picked.length === keys.length && picked.every((v, i) => v === keys[i]);
+
+          const hasWrong = picked.some(v => !keys.includes(v));
+          const rightCount = picked.filter(v => keys.includes(v)).length;
+
+          let earned = 0;
+          if (exact) {
+            earned = q.points;
+          } else if (!hasWrong && rightCount > 0) {
+            earned = Number(((rightCount / keys.length) * q.points).toFixed(2));
+          }
+
+          totalEarned += earned;
+          if (exact) fullyCorrectCount++;
+          evalMap[q.id] = { isCorrect: exact, earned, max: q.points };
+        } else if (q.type === 'MATCH') {
+          let matched = 0;
+          q.pairs.forEach(p => {
+            if (appState.matchAnswers[p.id] === p.correctRight) matched++;
+          });
+          const allOk = matched === q.pairs.length;
+          const earned = Number(((matched / q.pairs.length) * q.points).toFixed(2));
+          totalEarned += earned;
+          if (allOk) fullyCorrectCount++;
+          evalMap[q.id] = { isCorrect: allOk, earned, max: q.points };
+        }
+      });
+
+      appState.isGraded = true;
+      appState.isTimerRunning = false;
+      appState.evaluation = evalMap;
+
+      const finalScore = Math.round((totalEarned / totalMax) * 100);
+      const wrongCount = QUESTIONS.length - fullyCorrectCount;
+
+      document.getElementById('scoreFinalText').textContent = finalScore;
+      document.getElementById('scoreCorrectWrongText').textContent = `${fullyCorrectCount} / ${wrongCount}`;
+      document.getElementById('scoreDurationText').textContent = formatTime(appState.elapsedSeconds);
+
+      let headline = 'Latihan PSAS PAI Selesai!';
+      let subtext = 'Pelajari kunci jawaban dan pembahasan di bawah setiap soal untuk memperkuat pemahamanmu.';
+
+      if (finalScore >= 90) {
+        headline = 'Mumtaz! Hasil Sangat Memuaskan';
+        subtext = 'Penguasaan materi PAI Kelas 9 Semester Ganjil kamu sudah sangat matang. Pertahankan!';
+      } else if (finalScore >= 75) {
+        headline = 'Bagus! Nilai Melampaui Target';
+        subtext = 'Sebagian besar soal berhasil dijawab tepat. Cek pembahasan nomor yang keliru agar makin sempurna.';
+      } else {
+        headline = 'Tetap Semangat Berlatih!';
+        subtext = 'Gunakan pembahasan lengkap di setiap nomor sebagai bahan belajar sebelum ujian PSAS sesungguhnya.';
+      }
+
+      document.getElementById('resultHeadline').textContent = headline;
+      document.getElementById('resultSubtext').textContent = subtext;
+
+      const resultSec = document.getElementById('resultSection');
+      resultSec.classList.remove('hidden');
+
+      renderWorkspace();
+      updateProgressAndGrids();
+      resultSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`Koreksi selesai! Skor akhir kamu: ${finalScore} / 100.`, 'success');
+    }
+
+    /**
+     * =========================================================================
+     * MODAL PETA SOAL & RESET LATIHAN
+     * =========================================================================
+     */
+    function openMapModal() {
+      renderAllNavigationGrids();
+      const modal = document.getElementById('mapModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMapModal() {
+      const modal = document.getElementById('mapModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetQuiz() {
+      appState.currentIndex = 0;
+      appState.pgAnswers = {};
+      appState.pgkAnswers = {};
+      appState.matchAnswers = {};
+      appState.flagged = {};
+      appState.isGraded = false;
+      appState.evaluation = {};
+      appState.elapsedSeconds = 0;
+
+      document.getElementById('stopwatchDisplay').textContent = '00:00';
+      document.getElementById('resultSection').classList.add('hidden');
+
+      closeResetModal();
+      setViewMode('SINGLE');
+      startStopwatch();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Latihan direset! Selamat mengerjakan kembali.', 'info');
+    }
+
+    /**
+     * =========================================================================
+     * INISIALISASI HALAMAN
+     * =========================================================================
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderWorkspace();
+      updateProgressAndGrids();
+      startStopwatch();
+    });
+  </script>
+</body>
+</html>
+```
